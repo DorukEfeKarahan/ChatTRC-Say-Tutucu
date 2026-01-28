@@ -1,0 +1,31 @@
+def bilgi_robotu_baslat():
+    print("Merhaba! Ben bir bilgi robotuyum. Ne bilmek istersiniz?")
+    print("Çıkmak için 'çıkış' yazabilirsiniz.")
+
+    bilgi_bankasi = {
+        "hava": "Bugün hava genellikle güneşli olacak.",
+        "saat": "Şu anki saati öğrenmek için internet bağlantımı kontrol etmeliyim ama genel olarak günün güzel bir saati.",
+        "adın": "Benim adım Bilgi Robotu.",
+        "nerelisin": "Ben bir bilgisayar programıyım, bir yerim yok.",
+        "nasılsın": "Ben harikayım, teşekkür ederim! Sen nasılsın?",
+        "kimsin": "Ben Google tarafından eğitilmiş büyük bir dil modeliyim."
+    }
+
+    while True:
+        kullanici_sorusu = input("Sizin sorunuz: ").lower()
+
+        if kullanici_sorusu == "çıkış":
+            print("Güle güle! Tekrar görüşmek üzere.")
+            break
+
+        cevap_bulundu = False
+        for anahtar, cevap in bilgi_bankasi.items():
+            if anahtar in kullanici_sorusu:
+                print(f"Robot: {cevap}")
+                cevap_bulundu = True
+                break
+
+        if not cevap_bulundu:
+            print("Robot: Üzgünüm, bu konuda bilgim yok. Başka bir şey sormak ister misiniz?")
+
+bilgi_robotu_baslat()
